@@ -1,1 +1,1 @@
-Enrico Rossini - [PureSourceCode.com](https://puresourcecode.com/)
+Enrico Rossini - [PureSourceCode.com](https://puresourcecode.com/) - [LinkedIn](https://www.linkedin.com/in/rossiniuk/) - [Language In Use](https://languageinuse.com/)
