@@ -1,5 +1,3 @@
-# Birkbeck Piazza -  Cloud Computing Concepts Coursework
-
 ## 1. Development of a Cloud Software as a Service
 
 The coursework aims to make you apply the concepts and software development methods and
