@@ -2,7 +2,8 @@
 
 - **express**:  is a small package provided by Node.js to create a simple and fast server
 - **nodemon**: helps to restart my server every time I change my code
-- **mongoose**: this is the package to use for the connection to the MongoDB.
+- **mongoose**: this is the package to use for the connection to the MongoDB
+- **body-parser**: is a npm package for parsing incoming request bodies in a middleware before your handlers, available under the `req.body` property
 
 ## Tools
 
