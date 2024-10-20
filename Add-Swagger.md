@@ -57,4 +57,20 @@ this command generates a file called `swagger-output.json` that contains the doc
 
 ## Add Swagger to the main project
 
-Now, with the
+Now, if I want to use `Swagger` from the main application, I have to add the packaged call `swagger-ui-express` using this command
+
+```powershell
+npm install --save-dev swagger-ui-express
+```
+
+Then, in the `app.js`, add the following lines before starting the application:
+
+```javascript
+const swaggerUi = require('swagger-ui-express')
+const swaggerDocument = require('./swagger-output.json');
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+```
+
+Now, when the application runs, I can see the documentation at the URL `http://localhost:3000/docs/` and I see a screen like that
+
+![image](https://github.com/user-attachments/assets/68e00ba1-d581-4e6e-870f-b3381252d976)
