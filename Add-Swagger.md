@@ -28,7 +28,7 @@ root file where the route starts, such as index.js, app.js, routes.js, etc ... *
 swaggerAutogen(outputFile, routes, doc);
 ```
 
-To build the documentation, add the following script in your project's package.json file:
+To create the documentation, add the following script in your project's package.json file:
 
 ```json
 {
@@ -42,8 +42,6 @@ To build the documentation, add the following script in your project's package.j
     "express": "^4.21.1",
     "mongoose": "^8.7.2",
     "nodemon": "^3.1.7",
-    "swagger-autogen": "^2.23.7",
-    "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1"
   }
 }
@@ -54,3 +52,9 @@ And run the following command:
 ```powershell
 npm run swagger
 ```
+
+this command generates a file called `swagger-output.json` that contains the documentation of our APIs. It is possible to add more details to this documentation adding specific data in your file. See the [documentation](https://swagger-autogen.github.io/docs/endpoints/).
+
+## Add Swagger to the main project
+
+Now, with the
