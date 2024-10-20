@@ -6,7 +6,7 @@ If you run the application on your local machine, the URL to use is
 http://localhost:3000
 ```
 
-I will refer to this address as `{{url}}`. So, you can use your address in the following calls to test your APIs.
+I will refer to this address as `{{url}}`. So, you can use your address in the following calls to test your APIs. The collections of the tests are available in the GitHub code under the folder `tests`. The collections are available for Postman and Thunder client.
 
 ## Posts
 
