@@ -1,4 +1,4 @@
-Swagger is a common tool for documenting the APIs. I found this package that can auto-generated the documentation: its name is `swagger-autogen`. To install this package use this command:
+Swagger is a common tool for documenting the APIs. I found this package that can auto-generated the documentation: its name is `swagger-autogen` and [here](https://swagger-autogen.github.io/) the documentation. To install this package use this command:
 
 ```powershell
 npm install --save-dev swagger-autogen
