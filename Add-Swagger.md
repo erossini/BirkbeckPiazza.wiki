@@ -1,0 +1,56 @@
+Swagger is a common tool for documenting the APIs. I found this package that can auto-generated the documentation: its name is `swagger-autogen`. To install this package use this command:
+
+```powershell
+npm install --save-dev swagger-autogen
+```
+
+## Add the script for generation
+
+This section shows a quick way to implement swagger-autogen in your project. The code below must be inserted in a separate file (e.g swagger.js):
+
+```javascript
+const swaggerAutogen = require('swagger-autogen')();
+
+const doc = {
+  info: {
+    title: 'My API',
+    description: 'Description'
+  },
+  host: 'localhost:3000'
+};
+
+const outputFile = './swagger-output.json';
+const routes = ['./path/userRoutes.js', './path/bookRoutes.js'];
+
+/* NOTE: If you are using the express Router, you must pass in the 'routes' only the 
+root file where the route starts, such as index.js, app.js, routes.js, etc ... */
+
+swaggerAutogen(outputFile, routes, doc);
+```
+
+To build the documentation, add the following script in your project's package.json file:
+
+```json
+{
+  "name": "piazza",
+  "scripts": {
+    "start": "nodemon app.js",
+    "swagger": "node swagger.js"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.3",
+    "express": "^4.21.1",
+    "mongoose": "^8.7.2",
+    "nodemon": "^3.1.7",
+    "swagger-autogen": "^2.23.7",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1"
+  }
+}
+```
+
+And run the following command:
+
+```powershell
+npm run swagger
+```
