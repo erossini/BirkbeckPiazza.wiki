@@ -40,3 +40,5 @@ Here is the list of APIs for the *Users*.
   "__v": 0
 }
 ```
+
+![image](https://github.com/user-attachments/assets/8ef6a7ab-3220-4745-a687-19f0c3b96ad3)
