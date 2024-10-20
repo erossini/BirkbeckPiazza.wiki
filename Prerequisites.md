@@ -16,3 +16,4 @@
 For more information or a visual step by step, see the following posts:
 
 - [Introduction to Node.js](https://puresourcecode.com/tools/node-js/introduction-to-node-js/)
+- [Connect MongoDB with Node.js](https://puresourcecode.com/dotnet/net7/connect-mongodb-with-node-js/)
