@@ -4,6 +4,7 @@
 - **nodemon**: helps to restart my server every time I change my code
 - **mongoose**: this is the package to use for the connection to the MongoDB
 - **body-parser**: is a npm package for parsing incoming request bodies in a middleware before your handlers, available under the `req.body` property
+- **dotenv**: is a zero-dependency module that loads environment variables from a .env file into [process.env](https://nodejs.org/docs/latest/api/process.html#process_process_env)
 - **swagger-jsdoc**: Swagger is a popular tool to document your APIs
 - **swagger-ui-express**: extension of Swagger for express
 
