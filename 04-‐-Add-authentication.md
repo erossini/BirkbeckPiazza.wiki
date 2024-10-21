@@ -27,6 +27,8 @@ const token = jsonwebtoken.sign({_id: userToValidate._id}, process.env.TOKEN_SEC
 Now, when an API receives a call, it must verify if the call has a valid token in the header. For that, when I define each API, in the `router` function from `express` package, I can pass also the function to verify the header before continuing with the request. For example:
 
 ```javascript
+const verifyToken = require('../validations/verifyToken.js')
+
 router.get('/', verifyToken, async (req, res) => {
     // code
 }
