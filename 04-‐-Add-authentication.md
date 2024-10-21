@@ -70,3 +70,15 @@ to validate the user. If the user is valid, this API returns a `json` with the t
 The `auth-token` is the key that contains the token to pass for the next calls.
 
 ![image](https://github.com/user-attachments/assets/f14d0886-d799-4385-a17e-9daa74019464)
+
+### Consume the APIs
+
+In order to call the APIs and get a valid response, in the `headers` of the request, I have to pass the key `auth-token` with the token from the previous call. Without this token, the APIs will return an authentication error.
+
+This is a screenshot of a valid call and the HTTP status is `200`.
+
+![image](https://github.com/user-attachments/assets/349c2df0-20b8-463a-a6b7-fcc002bbae1f)
+
+If the token is not valid, the APIs will return an HTTP status `401` and an `json` error.
+
+![image](https://github.com/user-attachments/assets/dbddbf75-daf3-48f1-a4bd-afd5b67f9df4)
