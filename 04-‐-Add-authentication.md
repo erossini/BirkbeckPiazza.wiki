@@ -21,3 +21,13 @@ const token = jsonwebtoken.sign({_id: userToValidate._id}, process.env.TOKEN_SEC
 ```
 
 `userToValidate` is the user from the database and `_id` is the `ID` of the user set by MongoDB. The `process.env.TOKEN_SECRET` is read from the file `.env` when the application starts.
+
+### Verify the token in the APIs
+
+Now, when an API receives a call, it must verify if the call has a valid token in the header. For that, when I define each API, in the `router` function from `express` package, I can pass also the function to verify the header before continuing with the request. For example:
+
+```javascript
+router.get('/', verifyToken, async (req, res) => {
+    // code
+}
+```
