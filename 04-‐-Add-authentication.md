@@ -1,1 +1,13 @@
-The application needs the calls to the APIs be authentication with a JWT token.
+The application needs the calls to the APIs to be authenticated with a JWT token.
+
+## What is a JWT token?
+
+A JWT, or JSON Web Token, is a compact and self-contained way for securely transmitting information between parties as a JSON object. This information can be verified and trusted because it is digitally signed. 
+
+JWTs can be used in various scenarios, such as web-based authorization and information exchange, where they help in verifying the integrity of the claims contained within them. They consist of three parts: a header, a payload, and a signature, ensuring that the data has not been tampered with and authenticating the sender's identity.
+
+There are a few online tools to inspect what the JWT token contains. The most popular one is [JWT.io](https://jwt.io).
+
+## How to add the authentication?
+
+In this project, the application has a self-created JWT token. The file `auth.js` is designed to verify if the user is valid and present in the database and then return the token. The token must be passed in every other call in the *header* of each call.
