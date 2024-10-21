@@ -36,7 +36,7 @@ router.get('/', verifyToken, async (req, res) => {
 
 ## Consume the APIs
 
-After that, I have to follow the correct sequence for calling the APIs. 
+After that, I must follow the correct sequence for calling the APIs. 
 
 ```mermaid
 sequenceDiagram
@@ -47,3 +47,26 @@ sequenceDiagram
     APIs->>APIs: Validate the token
     App->>+APIs: Send the list of posts
 ```
+
+### Get a token
+
+The verb `POST` for `/api/auth/login` is expecting a payload like the following one
+
+```json
+{
+  "username": "test6",
+  "password": "Enrico!1975"
+}
+```
+
+to validate the user. If the user is valid, this API returns a `json` with the token like
+
+```json
+{
+  "auth-token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NzE2MzMzMzc4ZjhhYTVkYmQ1NmYxODAiLCJpYXQiOjE3Mjk1MTQ4OTZ9.nCGIZBthOTBZwH4INIcBAadaqxzWZGowgvgJnfn_O2o"
+}
+```
+
+The `auth-token` is the key that contains the token to pass for the next calls.
+
+![image](https://github.com/user-attachments/assets/f14d0886-d799-4385-a17e-9daa74019464)
