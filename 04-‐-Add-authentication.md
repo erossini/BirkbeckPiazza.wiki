@@ -77,7 +77,7 @@ In order to call the APIs and get a valid response, in the `headers` of the requ
 
 This is a screenshot of a valid call and the HTTP status is `200`.
 
-![image](https://github.com/user-attachments/assets/349c2df0-20b8-463a-a6b7-fcc002bbae1f)
+![image](https://github.com/user-attachments/assets/dbc81606-5e04-493d-936c-ba558d8b319c)
 
 If the token is not valid, the APIs will return an HTTP status `401` and an `json` error.
 
