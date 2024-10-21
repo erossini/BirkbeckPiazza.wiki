@@ -10,4 +10,14 @@ There are a few online tools to inspect what the JWT token contains. The most po
 
 ## How to add the authentication?
 
-In this project, the application has a self-created JWT token. The file `auth.js` is designed to verify if the user is valid and present in the database and then return the token. The token must be passed in every other call in the *header* of each call.
+In this project, the application has a self-created JWT token. The file `auth.js` is designed to verify via the `login` API that the user is valid and present in the database and then returns the token. The token must be passed in the header of every other call. The validation of the token comes from the file `verifyToken.js` under the `validations` folder.
+
+### Libraries
+
+The library `jsonwebtoken` is providing the functionalities to manage the JWT token. So, once the user is verified, the token is created with this code:
+
+```javascript
+const token = jsonwebtoken.sign({_id: userToValidate._id}, process.env.TOKEN_SECRET)
+```
+
+`userToValidate` is the user from the database and `_id` is the `ID` of the user set by MongoDB. The `process.env.TOKEN_SECRET` is read from the file `.env` when the application starts.
