@@ -33,3 +33,17 @@ router.get('/', verifyToken, async (req, res) => {
     // code
 }
 ```
+
+## Consume the APIs
+
+After that, I have to follow the correct sequence for calling the APIs. 
+
+```mermaid
+sequenceDiagram
+    App->>+APIs: Authenticate a user with Login API
+    APIs->>APIs: Validate the user
+    APIs-->>-App: Provide the JWT token
+    App->>+APIs: Send a request for the full list of posts with the JWT token
+    APIs->>APIs: Validate the token
+    App->>+APIs: Send the list of posts
+```
