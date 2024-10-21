@@ -1,0 +1,1 @@
+The application needs the calls to the APIs be authentication with a JWT token.
