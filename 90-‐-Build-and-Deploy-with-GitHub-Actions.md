@@ -1,3 +1,5 @@
+## Build the project
+
 To get started quickly, add a workflow template to the `.github/workflows` directory of the repository.
 
 GitHub provides a workflow template for Node.js that should work for most Node.js projects. The subsequent sections of this guide give examples of how you can customize this workflow template.
