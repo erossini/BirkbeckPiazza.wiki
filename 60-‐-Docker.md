@@ -57,3 +57,15 @@ docker container run -d --name piazza --publish 3000:3000 piazza-container
 ```
 
 ![image](https://github.com/user-attachments/assets/6b30e9a6-7a2a-4bbc-b928-acd69969b3f8)
+
+## Deploy on Google CLoud from GitHub
+
+1. In the Google Cloud console, on the project selector page, select or create a Google [Cloud project](https://console.cloud.google.com/projectselector2/home/dashboard).
+2. [Make sure that billing is enabled for your Google Cloud project](https://cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project).
+3. Enable the Cloud Build and Artifact Registry APIs using this [link](https://console.cloud.google.com/apis/enableflow?apiid=cloudbuild.googleapis.com,%20artifactregistry.googleapis.com&redirect=https:%2F%2Fcloud.google.com%2Fcloud-build%2Fdocs%2Fquickstart-automate&project=bnetwork-342711)
+- Open SSH from your Virtual Machine in the Google Cloud
+- Run the following command (copy the project id from the list of projects; it is different from the name you choose)
+
+```bash
+gcloud init
+```
