@@ -69,3 +69,24 @@ docker container run -d --name piazza --publish 3000:3000 piazza-container
 ```bash
 gcloud init
 ```
+
+From the Cloud Console, click Activate Cloud Shell.
+
+![image](https://github.com/user-attachments/assets/2a8fe1c1-dd35-42eb-882a-194c2237e9af)
+
+If this is your first time starting Cloud Shell, you're presented with an intermediate screen describing what it is. If you were presented with an intermediate screen, click *Continue*.
+
+![image](https://github.com/user-attachments/assets/a3b721fb-52af-48f1-8b9a-3c124e86e7b2)
+
+It should only take a few moments to provision and connect to Cloud Shell.
+
+Then, run this command
+
+```bash
+gcloud auth list
+```
+
+and the output should be similar to this screenshot
+
+![image](https://github.com/user-attachments/assets/d9ed16a5-4033-42ba-a483-9ba4a181a50a)
+
