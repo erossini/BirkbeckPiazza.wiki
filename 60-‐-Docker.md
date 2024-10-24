@@ -98,10 +98,55 @@ gcloud config list project
 
 ![image](https://github.com/user-attachments/assets/585208e1-24de-4cf1-9bd2-7f5cfae76ce5)
 
-Now, from the list of the project, select one of the names and then run the following command
+Now, from the list of the project, select one of the names and then run the following command (replace `project Id` with your id, in my case the case is `active-century-439609-p7`)
 
 ```bash
 gcloud config set project <project Id>
 ```
 
 ![image](https://github.com/user-attachments/assets/7ba35e6b-1f76-4dfe-b35c-5027f3fdd60c)
+
+Enable APIs
+
+```bash
+gcloud services enable run.googleapis.com \
+    cloudbuild.googleapis.com \
+    firestore.googleapis.com \
+    iamcredentials.googleapis.com
+```
+
+![image](https://github.com/user-attachments/assets/0ee1968b-bec0-4d20-8f7b-1bab70cafc88)
+
+
+
+```
+REGION=<YOUR-REGION>
+PROJECT_ID=<YOUR-PROJECT-ID>
+PROJECT_NUMBER=$(gcloud projects describe $PROJECT_ID --format='value(projectNumber)')
+SERVICE_ACCOUNT="firestore-accessor"
+SERVICE_ACCOUNT_ADDRESS=$SERVICE_ACCOUNT@$PROJECT_ID.iam.gserviceaccount.com
+```
+
+### Create Google accounts
+
+```bash
+gcloud iam service-accounts create $SERVICE_ACCOUNT \
+  --display-name="Cloud Run access to Piazza"
+```
+
+```bash
+gcloud iam service-accounts create serviceAccount --display-name="Cloud Run access to Piazza"
+```
+
+```bash
+gcloud projects add-iam-policy-binding $PROJECT_ID \
+  --member serviceAccount:$SERVICE_ACCOUNT_ADDRESS \
+  --role=roles/datastore.user
+```
+ 
+
+```bash
+gcloud projects add-iam-policy-binding active-century-439609-p7 \
+  --member serviceAccount:$SERVICE_ACCOUNT_ADDRESS\
+  --role=roles/datastore.user
+```
