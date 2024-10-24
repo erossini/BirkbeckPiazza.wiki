@@ -8,6 +8,18 @@ http://localhost:3000
 
 I will refer to this address as `{{url}}`. So, you can use your address in the following calls to test your APIs. The collections of the tests are available in the GitHub code under the folder `tests`. The collections are available for Postman and Thunder client.
 
+## Swagger
+
+Although this is not required, I added Swagger to the application to easily test it. Swagger is configured to respond to this address:
+
+```
+http://localhost:3000/docs
+```
+
+This is a screenshot of the Swagger page.
+
+![image](https://github.com/user-attachments/assets/fefb7dda-93e1-4946-b6c3-22f0893ad580)
+
 ## Posts
 
 Here is the list of APIs for the *Posts*.
