@@ -1,0 +1,59 @@
+## What is Docker?
+[Docker](https://www.docker.com/) is:
+
+- an [open-source project](https://github.com/docker/docker) for automating the deployment of [ applications](https://puresourcecode.com/tools/start-with-docker/?_gl=1*1l6d9l*_gcl_au*MTEzOTEzOTcwMy4xNzI2NTMwNzI1#) as portable, self-sufficient containers that can run on the cloud or on-premises
+- is also a [company](https://www.docker.com/) that promotes and evolves this technology, working in collaboration with cloud (like [Azure](https://puresourcecode.com/dotnet/azure/azure-treasures-in-the-cloud/)), [Linux](https://puresourcecode.com/category/tools/linux/), and [Windows](https://puresourcecode.com/tag/windows10/) vendors, including [Microsoft](https://puresourcecode.com/category/news/microsoft/).
+
+![image](https://github.com/user-attachments/assets/a8790a2c-8507-423b-88ad-2a38d6d6d933)
+
+So, Docker containers can run anywhere, on-premises in the customer datacenter, in an external service provider or in the cloud, on Azure. Docker image containers can run natively on Linux and Windows. However, Windows images can run only on Windows hosts and Linux images can run on Linux hosts and Windows hosts (using a Hyper-V Linux VM, so far), where host means a server or a VM.
+
+Then, developers can use development environments on Windows, Linux, or macOS. On the development computer, the developer runs a Docker host where Docker images are deployed, including the app and its dependencies. Developers who work on Linux or on macOS use a Docker host that is Linux based, and they can create images only for Linux containers. Developers who work on Windows can create images for either Linux or Windows Containers.
+
+For more information about Docker, you can read those posts:
+- [Start with Docker](https://www.puresourcecode.com/tools/start-with-docker/)
+- [Useful Docker commands](https://www.puresourcecode.com/tools/docker/useful-docker-commands/)
+- [Pull Docker image from ACR in pipelines](https://www.puresourcecode.com/tools/azure-tools/pull-docker-image-from-acr-in-pipelines/)
+- [Deploy ShinyApps with Azure and Docker](https://www.puresourcecode.com/tools/azure-tools/deploy-shinyapps-with-azure-and-docker/)
+
+## Create a Dockerfile
+
+To create a container, I use `Docker` and it has to know how to make the container and what to add to it. For this reason, I have to create in the root of the project, a file called `Dockerfile` with the following content:
+
+```docker
+FROM node:latest
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+EXPOSE 3000
+
+CMD ["node", "app.js"]
+```
+
+This script tells Docker that it has to use a common image with the name `node:latest` available in the Docker Public Registry. The application will be saved in the `WORKDIR` `app`. In order to run the application, it has to copy all the packages in the `package.json` or `package-lock.json` folder. Then, copy all the files in the current folder in the `/app` folder. The application will respond on port `3000` from the internal Docker container. To run the application, the command `CMD` to use is via `node` and the file `app.ja` is the main file passed as a parameter.
+
+## Create a container
+
+Now, from the root of the project, open a `Terminal` or `Command Prompt` and run this command.
+
+```bash
+docker image build -t piazza-container .
+```
+
+With this command, Docker makes the image of the application and creates a container called `piazza-container`. If you have installed Docker application on your local machine, you will see the image there.
+
+## Run a container on your local machine
+
+Next step is to run the container from the local machine. Easily, it is possible to run the container from the Docker application. If you want to use the command, this is the one to use:
+
+```bash
+docker container run -d --name piazza --publish 3000:3000 piazza-container
+```
+
+![image](https://github.com/user-attachments/assets/6b30e9a6-7a2a-4bbc-b928-acd69969b3f8)
