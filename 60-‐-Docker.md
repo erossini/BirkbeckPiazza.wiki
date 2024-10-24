@@ -90,3 +90,18 @@ and the output should be similar to this screenshot
 
 ![image](https://github.com/user-attachments/assets/d9ed16a5-4033-42ba-a483-9ba4a181a50a)
 
+Now, I have to activate my project. For that, run this command
+
+```bash
+gcloud config list project
+```
+
+![image](https://github.com/user-attachments/assets/585208e1-24de-4cf1-9bd2-7f5cfae76ce5)
+
+Now, from the list of the project, select one of the names and then run the following command
+
+```bash
+gcloud config set project <project Id>
+```
+
+![image](https://github.com/user-attachments/assets/7ba35e6b-1f76-4dfe-b35c-5027f3fdd60c)
