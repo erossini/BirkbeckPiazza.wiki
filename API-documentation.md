@@ -13,3 +13,77 @@ In from of the partial URL in the following documentation, add the root of the p
 ## Authentication
 
 ### POST /api/auth/login
+
+```json
+{
+  "username": "test6",
+  "password": "Enrico!1975"
+}
+```
+
+## Posts
+
+### GET
+ /api/posts
+
+Get all posts
+
+### POST
+ /api/posts
+
+Add a new post
+
+```json
+{
+  "title": "Title test3",
+  "body": "This is a short body for the post.",
+  "topic": "Tech",
+  "owner": "6716333378f8aa5dbd56f180",
+  "expirationTime": 3600
+}
+```
+
+### GET
+ /api/posts/{topic}
+
+Get all posts for a specific topic
+
+### GET /api/posts/popular/{topic}
+
+Returns the expired posts for a topic
+
+### GET /api/posts/expired/{topic}
+
+Returns the expired posts for a topic
+
+### PUT /api/posts/{id}/dislike
+
+Add a new dislike to a specific post
+
+```json
+{
+  "userId": "67153b48d9fa9bcddc10769a"
+}
+```
+
+### PUT /api/posts/{id}/like
+
+Add a new like to a specific post
+
+```json
+{
+  "userId": "67153b48d9fa9bcddc10769a"
+}
+```
+
+### POST /api/posts/{id}/comment
+
+Add a new comment to a specific post
+
+```json
+{
+  "userId": "67153b48d9fa9bcddc10769a",
+  "comment": "This is a new comment"
+}
+```
+
