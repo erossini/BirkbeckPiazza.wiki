@@ -38,7 +38,7 @@ The project has the following structure:
 
 ## Phase B: Enforcing authentication/verification functionalities
 
-As required, almost all the APIs require user authentication to respond. The first call the UI/interface has to do is to the *authentication* endpoint to validate the use.
+As required, almost all the APIs require user authentication to respond. The first call the UI/application has to do is to the *authentication* endpoint to validate the use.
 
 ```mermaid
 sequenceDiagram
@@ -48,3 +48,16 @@ sequenceDiagram
     App->>+APIs: Send a request to get posts
     APIs-->>-App: Return the list of posts
 ```
+
+If the user is validated, the API returns a valid token to use for the next calls. To pass the token, the UI/application has to add in the header of the HTTP request the following value
+
+```
+auth-token <token>
+```
+
+When a request reaches the APIs, the first activity the code for the API does is to validate the token. If the token is not valid, it returns an error.
+
+By design, the only APIs that don't require authentication are:
+
+- register a new user
+- get the list of live posts
