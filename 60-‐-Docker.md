@@ -58,6 +58,11 @@ docker container run -d --name piazza --publish 3000:3000 piazza-container
 
 ![image](https://github.com/user-attachments/assets/6b30e9a6-7a2a-4bbc-b928-acd69969b3f8)
 
+## Deploy using Docker Hub
+
+![image](https://github.com/user-attachments/assets/0e36969d-84cf-4c8c-bd84-c8fb9db24722)
+
+
 ## Deploy on Google CLoud from GitHub
 
 1. In the Google Cloud console, on the project selector page, select or create a Google [Cloud project](https://console.cloud.google.com/projectselector2/home/dashboard).
