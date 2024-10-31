@@ -125,6 +125,12 @@ sudo systemctl start docker
 sudo systemctl enable docker
 ```
 
+### Start the container
+
+```bash
+sudo docker pull erossiniuk/piazza:latest
+```
+
 ## Deploy on Google Cloud from GitHub
 
 1. In the Google Cloud console, on the project selector page, select or create a Google [Cloud project](https://console.cloud.google.com/projectselector2/home/dashboard).
