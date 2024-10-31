@@ -60,10 +60,72 @@ docker container run -d --name piazza --publish 3000:3000 piazza-container
 
 ## Deploy using Docker Hub
 
+### Using Docker website
+
+First, I have to create an account in [Docker](https://www.docker.com/). After that, I have access to my profile and I can create a new repository where to upload my container.
+
+![image](https://github.com/user-attachments/assets/3f7ca9ec-2324-44ea-bcd9-81fe7832b0be)
+
+My repository is called `piazza` and it is `public`. A `public` repository means that any Docker user can see it and install it. After the creation of the repository, I see it in the **Repositories** tab.
+
+![image](https://github.com/user-attachments/assets/23e7f976-8be1-4dcc-87aa-8bd00bcacd46)
+
+If I click on this repository, I see all the details. At the moment, the repository is empty.
+
 ![image](https://github.com/user-attachments/assets/0e36969d-84cf-4c8c-bd84-c8fb9db24722)
 
+Now, my focus is on my local machine. In order to publish an image, I have to build the container with the same name I have in the Docker Hub. 
 
-## Deploy on Google CLoud from GitHub
+### Build the container locally
+
+In my case, the name is `piazza` and I have also to indicate the username. So, the final name is `username\container`. For example, in this case, the container has the name `erossiniuk/piazza`. 
+
+In the `Terminal` in the Visual Studio Code, I can run the following command
+
+```powershell
+docker build -t erossiniuk/piazza .
+```
+
+and the container will be built locally. I can see in my Docker Desktop that another container has been created.
+
+![image](https://github.com/user-attachments/assets/33f33434-6bae-4ac7-8c30-b0931ed1911a)
+
+Then, to push the container in the Docker Hub, I have 2 options:
+
+- from the Docker Desktop I can click on the 3 dots for the container `erossiniuk/piazza` and then click the option `Push to Docker Hub`.
+
+![image](https://github.com/user-attachments/assets/936f69ef-fbc9-40a6-877d-aac3d5264157)
+
+- push the container from the Terminal using the following command:
+
+```powershell
+docker push erossiniuk/piazza
+```
+
+Automatically, the tag `latest` in Docker is created. Whenever I push a new container for this repository, the latest image gets the tag `latest`.
+
+### Prepare the virtual machine
+
+Now, open a SSH connection with your virtual machine or go to the Terminal of the virtual machine. First, check if the list of packages are update using this command:
+
+```bash
+sudo apt update
+```
+
+Allow the operation to complete. To install Docker on Ubuntu, in the terminal window enter the command:
+
+```bash
+sudo apt install docker.io
+```
+
+The Docker service needs to be setup to run at startup. To do so, type in each command followed by enter:
+
+```bash
+sudo systemctl start docker
+sudo systemctl enable docker
+```
+
+## Deploy on Google Cloud from GitHub
 
 1. In the Google Cloud console, on the project selector page, select or create a Google [Cloud project](https://console.cloud.google.com/projectselector2/home/dashboard).
 2. [Make sure that billing is enabled for your Google Cloud project](https://cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project).
