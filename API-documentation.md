@@ -49,6 +49,11 @@ In from of the partial URL in the following documentation, add the root of the p
 
 Get all posts
 
+#### Example of response
+
+```json
+```
+
 ### POST /api/posts
 
 Add a new post
@@ -63,17 +68,37 @@ Add a new post
 }
 ```
 
+#### Example of response
+
+```json
+```
+
 ### GET /api/posts/{topic}
 
 Get all posts for a specific topic
+
+#### Example of response
+
+```json
+```
 
 ### GET /api/posts/popular/{topic}
 
 Returns the expired posts for a topic
 
+#### Example of response
+
+```json
+```
+
 ### GET /api/posts/expired/{topic}
 
 Returns the expired posts for a topic
+
+#### Example of response
+
+```json
+```
 
 ### PUT /api/posts/{id}/dislike
 
@@ -95,6 +120,11 @@ Add a new like to a specific post
 }
 ```
 
+#### Example of response
+
+```json
+```
+
 ### POST /api/posts/{id}/comment
 
 Add a new comment to a specific post
@@ -104,6 +134,11 @@ Add a new comment to a specific post
   "userId": "67153b48d9fa9bcddc10769a",
   "comment": "This is a new comment"
 }
+```
+
+#### Example of response
+
+```json
 ```
 
 ## Users
@@ -142,6 +177,8 @@ Delete user by email
 ### GET /api/users
 
 Get all users
+
+
 
 #### Exmaple of the response
 
