@@ -8,8 +8,8 @@ or if you run the project on your local machine:
 
 ![image](https://github.com/user-attachments/assets/fee7d05c-d0d6-4d1e-a298-539aa0ba2962)
 
-`{{url}}` is the root of the project. If you run the project locally use `http://localhost:3000`, otherwise `http://34.39.30.22:8080`.
+In from of the partial URL in the following documentation, add the root of the project URL. If you run the project locally use `http://localhost:3000`, otherwise `http://34.39.30.22:8080`.
 
 ## Authentication
 
-### POST {{url}}/api/auth/login
+### POST /api/auth/login
