@@ -61,3 +61,19 @@ By design, the only APIs that don't require authentication are:
 
 - register a new user
 - get the list of live posts
+
+## Phase C: Development of Piazza RESTful APIs
+
+As the above, all the APIs require an authenticated user to return valid data. All the required fields are present in the model for posts and users.
+
+## Phase D: Testing your application 
+
+In the [API documentation](https://github.com/erossini/BirkbeckPiazza/wiki/API-documentation), I added all the definitions of the APIs with an example of response. Also, under the folder `tests`, you have the collections for *ThunderClient* and *Postman*.
+
+## Phase E: Deploy your Piazza project into a VM using Docker
+
+The APIs are available on the virtual machine created on Google Cloud. The project provides a Swagger definition at this address
+
+> [http://34.39.30.22:8080/docs/](http://34.39.30.22:8080/docs/)
+
+For more information about Docker and how I publish the container, see the [this document](https://github.com/erossini/BirkbeckPiazza/wiki/60-%E2%80%90-Docker).
