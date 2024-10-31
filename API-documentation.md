@@ -1,10 +1,24 @@
-I added in the code the attributes to generate the `Swagger` documentation. This is available on the following URLs:
+## Local address
+
+If you run the application on your local machine, the URL to use is
+
+```
+http://localhost:3000
+```
+
+I will refer to this address as `{{url}}`. So, you can use your address in the following calls to test your APIs. The collections of the tests are available in the GitHub code under the folder `tests`. The collections are available for Postman and Thunder client.
+
+## Swagger
+
+Although this is not required, I added Swagger to the application to easily test it. Swagger is configured to respond to this address:
 
 > [http://34.39.30.22:8080/docs/](http://34.39.30.22:8080/docs/)
 
 or if you run the project on your local machine:
 
 > [http://localhost:3000/docs/index.html](http://localhost:3000/docs/index.html)
+
+This is a screenshot of the Swagger page.
 
 ![image](https://github.com/user-attachments/assets/78644c1b-5e4e-49dd-85b1-8b58aede149e)
 
@@ -18,6 +32,14 @@ In from of the partial URL in the following documentation, add the root of the p
 {
   "username": "test6",
   "password": "Enrico!1975"
+}
+```
+
+#### Example of response
+
+```json
+{
+  "auth-token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2NzE2MzMzMzc4ZjhhYTVkYmQ1NmYxODAiLCJpYXQiOjE3MzAzODUzMTN9.m28bba6wNeJPYiwqBwNMGAf66ZP0qiGncxCha8QHhX4"
 }
 ```
 
@@ -94,6 +116,21 @@ Delete user by `userId`
 
 Get a user by `userId`
 
+#### Example of response
+
+> GET {{url}}/api/users/6714fec0f0078e119daed2bf
+
+```json
+{
+  "_id": "6714fec0f0078e119daed2bf",
+  "username": "test",
+  "email": "erossi03@student.birkbeck.ac.uk",
+  "password": "Test!2024",
+  "createdAt": "2024-10-20T12:59:44.774Z",
+  "__v": 0
+}
+```
+
 ### DELETE /api/users/username/{username}
 
 Delete user by `username`
@@ -105,6 +142,29 @@ Delete user by email
 ### GET /api/users
 
 Get all users
+
+#### Exmaple of the response
+
+```json
+[
+  {
+    "_id": "6714fec0f0078e119daed2bf",
+    "username": "test",
+    "email": "erossi03@student.birkbeck.ac.uk",
+    "password": "Test!2024",
+    "createdAt": "2024-10-20T12:59:44.774Z",
+    "__v": 0
+  },
+  {
+    "_id": "6714ff7ce59b3af2b2bf52fa",
+    "username": "test",
+    "email": "enrico.rossini.uk@live.com",
+    "password": "Test!2024",
+    "createdAt": "2024-10-20T13:02:52.164Z",
+    "__v": 0
+  }
+]
+```
 
 ### POST /api/users/register
 
