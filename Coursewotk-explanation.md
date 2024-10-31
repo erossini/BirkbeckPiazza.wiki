@@ -35,3 +35,16 @@ The project has the following structure:
     - *verifyToken* is responsible for validating the user token
 
 ![image](https://github.com/user-attachments/assets/b7dc0e2b-b643-45f2-92c8-25bc7ca5e6cd)
+
+## Phase B: Enforcing authentication/verification functionalities
+
+As required, almost all the APIs require user authentication to respond. The first call the UI/interface has to do is to the *authentication* endpoint to validate the use.
+
+```mermaid
+sequenceDiagram
+    App->>+APIs: Authenticate a user with Login API
+    APIs->>APIs: Validate the user
+    APIs-->>-App: Provide the JWT token
+    App->>+APIs: Send a request to get posts
+    APIs-->>-App: Return the list of posts
+```
