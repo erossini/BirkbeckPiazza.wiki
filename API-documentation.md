@@ -23,13 +23,11 @@ In from of the partial URL in the following documentation, add the root of the p
 
 ## Posts
 
-### GET
- /api/posts
+### GET /api/posts
 
 Get all posts
 
-### POST
- /api/posts
+### POST /api/posts
 
 Add a new post
 
@@ -43,8 +41,7 @@ Add a new post
 }
 ```
 
-### GET
- /api/posts/{topic}
+### GET /api/posts/{topic}
 
 Get all posts for a specific topic
 
