@@ -73,4 +73,4 @@ app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 Now, when the application runs, I can see the documentation at the URL `http://localhost:3000/docs/` and I see a screen like that
 
-![image](https://github.com/user-attachments/assets/fee7d05c-d0d6-4d1e-a298-539aa0ba2962)
+![image](https://github.com/user-attachments/assets/78644c1b-5e4e-49dd-85b1-8b58aede149e)
