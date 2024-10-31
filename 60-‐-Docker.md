@@ -147,9 +147,11 @@ If you want to see the API definition from Swagger of my project, you can open t
 
 This link will be deactivated after November 30, 2024.
 
-> *Note*: because the port 80 (HTTP) on my virtual machine is used, I have to add a `Firewall rule` in the `Firewall policies`. This rule is to open the port 8080 to the public network.
-> 
-> ![image](https://github.com/user-attachments/assets/38b68154-4c96-4560-ad6e-19e974415499)
+#### Note
+
+Because the port 80 (HTTP) on my virtual machine is used, I have to add a `Firewall rule` in the `Firewall policies`. This rule is to open the port 8080 to the public network.
+ 
+![Firewall policies in Google Cloud](https://github.com/user-attachments/assets/38b68154-4c96-4560-ad6e-19e974415499)
 
 
 ### Test on the virtual machine
