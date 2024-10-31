@@ -178,9 +178,7 @@ Delete user by email
 
 Get all users
 
-
-
-#### Exmaple of the response
+#### Example of the response
 
 ```json
 [
@@ -215,6 +213,16 @@ Register a new user
 }
 ```
 
+#### Example of response
+
+```json
+```
+
 ### GET /api/users/searchByEmail/{email}
 
 Get a user by email
+
+#### Example of response
+
+```json
+```
