@@ -166,23 +166,6 @@ Get all posts for a specific topic
     "commentsCount": 1
   },
   {
-    "_id": "6717a96de01ae016e5517672",
-    "title": "Title test3",
-    "body": "This is a short body for the post.",
-    "topic": "Tech",
-    "expirationTime": "2024-10-23T01:32:29.001Z",
-    "status": "Expired",
-    "owner": {
-      "_id": "6716333378f8aa5dbd56f180",
-      "username": "test6"
-    },
-    "likes": [],
-    "dislikes": [],
-    "comments": [],
-    "__v": 0,
-    "commentsCount": 0
-  },
-  {
     "_id": "671a0cabf8337a05f31cd497",
     "title": "Title test3",
     "body": "This is a short body for the post.",
@@ -420,4 +403,12 @@ Get a user by email
 #### Example of response
 
 ```json
+{
+  "_id": "67153b3ad9fa9bcddc107697",
+  "username": "test",
+  "email": "enrico.rossini.uk@live.com",
+  "password": "Test!2024",
+  "createdAt": "2024-10-20T17:17:46.472Z",
+  "__v": 0
+}
 ```
