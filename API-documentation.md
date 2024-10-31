@@ -84,3 +84,40 @@ Add a new comment to a specific post
 }
 ```
 
+## Users
+
+### DELETE /api/users/{userId}
+
+Delete user by `userId`
+
+### GET /api/users/{userId}
+
+Get a user by `userId`
+
+### DELETE /api/users/username/{username}
+
+Delete user by `username`
+
+### DELETE /api/users/email/{email}
+
+Delete user by email
+
+### GET /api/users
+
+Get all users
+
+### POST /api/users/register
+
+Register a new user
+
+```json
+{
+  "email": "enrico.rossini£@live.com",
+  "username": "test6",
+  "password": "Enrico!1975"
+}
+```
+
+### GET /api/users/searchByEmail/{email}
+
+Get a user by email
