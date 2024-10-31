@@ -77,3 +77,15 @@ The APIs are available on the virtual machine created on Google Cloud. The proje
 > [http://34.39.30.22:8080/docs/](http://34.39.30.22:8080/docs/)
 
 For more information about Docker and how I publish the container, see the [this document](https://github.com/erossini/BirkbeckPiazza/wiki/60-%E2%80%90-Docker).
+
+## Phase F: Report your solution in a technical report
+
+This document provides the technical support for the application.
+
+## Phase G: Submit quality scripts
+
+I think the code is quite good. I added the reusable function in a different file to reuse the code. In the `posts` route file, I created a function `retrieveAndCheckPost` and use it in multiple API's implementations to avoid code redundancy.
+
+## Phase H: Go beyond the coursework requirements
+
+Nothing to add
