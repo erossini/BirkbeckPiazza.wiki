@@ -118,7 +118,7 @@ Allow the operation to complete. To install Docker on Ubuntu, in the terminal wi
 sudo apt install docker.io
 ```
 
-The Docker service needs to be setup to run at startup. To do so, type in each command followed by enter:
+The Docker service needs to be set up to run at startup. To do so, type in each command followed by enter:
 
 ```bash
 sudo systemctl start docker
@@ -127,8 +127,40 @@ sudo systemctl enable docker
 
 ### Start the container
 
+So, the container for the `piazza` project is now availbale on the Docker Hub. From the console of the virtual machine, I download the image using this command:
+
 ```bash
 sudo docker pull erossiniuk/piazza:latest
+```
+
+Now that I have the container in my virtual machine, I tell Docker to start the virtual machine and restart it if the machine will be restarted.
+
+```bash
+sudo docker run -d -v /var/run/docker.sock:/var/run/docker.sock -p 8080:3000 erossiniuk/piazza
+```
+
+The port `8080` is related to the virtual machine and I have to be sure that this port is open for the public. `3000` is the port of the project, configured in the `app.js`.
+
+If you want to see the API definition from Swagger of my project, you can open this link 
+
+> [http://34.39.30.22:8080/docs/](http://34.39.30.22:8080/docs/)
+
+This link will be deactivated after November 30, 2024.
+
+> *Note*: because the port 80 (HTTP) on my virtual machine is used, I have to add a `Firewall rule` in the `Firewall policies`. This rule is to open the port 8080 to the public network.
+> 
+> ![image](https://github.com/user-attachments/assets/38b68154-4c96-4560-ad6e-19e974415499)
+
+
+### Test on the virtual machine
+
+```bash
+sudo apt install w3m w3m-img
+sudo apt install lynx
+```
+
+```bash
+
 ```
 
 ## Deploy on Google Cloud from GitHub
