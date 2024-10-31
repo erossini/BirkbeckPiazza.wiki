@@ -52,6 +52,67 @@ Get all posts
 #### Example of response
 
 ```json
+[
+  {
+    "_id": "67176eecfc02abe66787e430",
+    "title": "Title test2",
+    "body": "This is a short body for the post.",
+    "topic": "Tech",
+    "expirationTime": "2024-11-16T09:22:52.472Z",
+    "status": "Live",
+    "owner": {
+      "_id": "6716333378f8aa5dbd56f180",
+      "username": "test6"
+    },
+    "likes": [
+      "67153b48d9fa9bcddc10769a"
+    ],
+    "dislikes": [],
+    "comments": [
+      {
+        "_id": "671a20ef9c9cbece6c474c40",
+        "comment": "This is a new comment",
+        "timestamp": "2024-10-24T10:26:55.262Z"
+      }
+    ],
+    "__v": 0,
+    "commentsCount": 1
+  },
+  {
+    "_id": "6717a96de01ae016e5517672",
+    "title": "Title test3",
+    "body": "This is a short body for the post.",
+    "topic": "Tech",
+    "expirationTime": "2024-10-23T01:32:29.001Z",
+    "status": "Expired",
+    "owner": {
+      "_id": "6716333378f8aa5dbd56f180",
+      "username": "test6"
+    },
+    "likes": [],
+    "dislikes": [],
+    "comments": [],
+    "__v": 0,
+    "commentsCount": 0
+  },
+  {
+    "_id": "671a0cabf8337a05f31cd497",
+    "title": "Title test3",
+    "body": "This is a short body for the post.",
+    "topic": "Tech",
+    "expirationTime": "2024-10-26T21:00:27.845Z",
+    "status": "Live",
+    "owner": {
+      "_id": "6716333378f8aa5dbd56f180",
+      "username": "test6"
+    },
+    "likes": [],
+    "dislikes": [],
+    "comments": [],
+    "__v": 0,
+    "commentsCount": 0
+  }
+]
 ```
 
 ### POST /api/posts
@@ -71,6 +132,19 @@ Add a new post
 #### Example of response
 
 ```json
+{
+  "title": "Title test3",
+  "body": "This is a short body for the post.",
+  "topic": "Tech",
+  "expirationTime": "2024-11-03T03:25:22.613Z",
+  "status": "Live",
+  "owner": "6716333378f8aa5dbd56f180",
+  "likes": [],
+  "dislikes": [],
+  "_id": "6723a162c33f44c1b0065839",
+  "comments": [],
+  "__v": 0
+}
 ```
 
 ### GET /api/posts/{topic}
@@ -79,7 +153,87 @@ Get all posts for a specific topic
 
 #### Example of response
 
+> /api/posts/Tech
+
 ```json
+[
+  {
+    "_id": "67176eecfc02abe66787e430",
+    "title": "Title test2",
+    "body": "This is a short body for the post.",
+    "topic": "Tech",
+    "expirationTime": "2024-11-16T09:22:52.472Z",
+    "status": "Live",
+    "owner": {
+      "_id": "6716333378f8aa5dbd56f180",
+      "username": "test6"
+    },
+    "likes": [
+      "67153b48d9fa9bcddc10769a"
+    ],
+    "dislikes": [],
+    "comments": [
+      {
+        "_id": "671a20ef9c9cbece6c474c40",
+        "comment": "This is a new comment",
+        "timestamp": "2024-10-24T10:26:55.262Z"
+      }
+    ],
+    "__v": 0,
+    "commentsCount": 1
+  },
+  {
+    "_id": "6717a96de01ae016e5517672",
+    "title": "Title test3",
+    "body": "This is a short body for the post.",
+    "topic": "Tech",
+    "expirationTime": "2024-10-23T01:32:29.001Z",
+    "status": "Expired",
+    "owner": {
+      "_id": "6716333378f8aa5dbd56f180",
+      "username": "test6"
+    },
+    "likes": [],
+    "dislikes": [],
+    "comments": [],
+    "__v": 0,
+    "commentsCount": 0
+  },
+  {
+    "_id": "671a0cabf8337a05f31cd497",
+    "title": "Title test3",
+    "body": "This is a short body for the post.",
+    "topic": "Tech",
+    "expirationTime": "2024-10-26T21:00:27.845Z",
+    "status": "Live",
+    "owner": {
+      "_id": "6716333378f8aa5dbd56f180",
+      "username": "test6"
+    },
+    "likes": [],
+    "dislikes": [],
+    "comments": [],
+    "__v": 0,
+    "commentsCount": 0
+  },
+  {
+    "_id": "6723a162c33f44c1b0065839",
+    "title": "Title test3",
+    "body": "This is a short body for the post.",
+    "topic": "Tech",
+    "expirationTime": "2024-11-03T03:25:22.613Z",
+    "status": "Live",
+    "owner": {
+      "_id": "6716333378f8aa5dbd56f180",
+      "username": "test6"
+    },
+    "likes": [],
+    "dislikes": [],
+    "comments": [],
+    "__v": 0,
+    "commentsCount": 0
+  }
+]
 ```
 
 ### GET /api/posts/popular/{topic}
@@ -88,7 +242,30 @@ Returns the expired posts for a topic
 
 #### Example of response
 
+> /api/posts/popular/Tech
+
 ```json
+{
+  "_id": "67176eecfc02abe66787e430",
+  "title": "Title test2",
+  "body": "This is a short body for the post.",
+  "topic": "Tech",
+  "expirationTime": "2024-11-16T09:22:52.472Z",
+  "status": "Live",
+  "owner": "6716333378f8aa5dbd56f180",
+  "likes": [
+    "67153b48d9fa9bcddc10769a"
+  ],
+  "dislikes": [],
+  "comments": [
+    {
+      "comment": "This is a new comment",
+      "_id": "671a20ef9c9cbece6c474c40",
+      "timestamp": "2024-10-24T10:26:55.262Z"
+    }
+  ],
+  "__v": 0
+}
 ```
 
 ### GET /api/posts/expired/{topic}
@@ -97,7 +274,24 @@ Returns the expired posts for a topic
 
 #### Example of response
 
+> /api/posts/expired/Tech
+
 ```json
+[
+  {
+    "_id": "6717a96de01ae016e5517672",
+    "title": "Title test3",
+    "body": "This is a short body for the post.",
+    "topic": "Tech",
+    "expirationTime": "2024-10-23T01:32:29.001Z",
+    "status": "Expired",
+    "owner": "6716333378f8aa5dbd56f180",
+    "likes": [],
+    "dislikes": [],
+    "comments": [],
+    "__v": 0
+  }
+]
 ```
 
 ### PUT /api/posts/{id}/dislike
@@ -120,11 +314,6 @@ Add a new like to a specific post
 }
 ```
 
-#### Example of response
-
-```json
-```
-
 ### POST /api/posts/{id}/comment
 
 Add a new comment to a specific post
@@ -138,7 +327,30 @@ Add a new comment to a specific post
 
 #### Example of response
 
+> /api/posts/67176eecfc02abe66787e430/comment
+
 ```json
+{
+  "_id": "67176eecfc02abe66787e430",
+  "title": "Title test2",
+  "body": "This is a short body for the post.",
+  "topic": "Tech",
+  "expirationTime": "2024-11-16T09:22:52.472Z",
+  "status": "Live",
+  "owner": "6716333378f8aa5dbd56f180",
+  "likes": [
+    "67153b48d9fa9bcddc10769a"
+  ],
+  "dislikes": [],
+  "comments": [
+    {
+      "comment": "This is a new comment",
+      "_id": "671a20ef9c9cbece6c474c40",
+      "timestamp": "2024-10-24T10:26:55.262Z"
+    }
+  ],
+  "__v": 0
+}
 ```
 
 ## Users
