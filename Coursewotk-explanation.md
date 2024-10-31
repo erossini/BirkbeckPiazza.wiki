@@ -1,5 +1,7 @@
 In this document, I explain and discuss this coursework's structure, organization and implementation. The full documentation and source code is available in a public repository on [GitHub](https://github.com/erossini/BirkbeckPiazza).
 
+![image](https://github.com/user-attachments/assets/d800c60a-21e5-4fbd-9ee1-35d750786b06)
+
 ## Phase A: Install and deploy software in virtualised environments
 
 On the virtual machine, I have only installed *Docker* in order to pull and run the container from the *Docker Hub*. The application is available, until the November 30th 2024, on this URL:
@@ -13,3 +15,23 @@ I created a virtual machine in Google Cloud to host the application. Using Docke
 ### APIs
 
 For the API documentation, please see this [document](https://github.com/erossini/BirkbeckPiazza/wiki/API-documentation).
+
+### Project structure
+
+The project has the following structure:
+
+- *models* contains the files related to the database and its structure. 
+    - *post* is the MongoDb definition of the fields for a single post
+    - *user* is the MongoDb definition of the fields for a single user
+- *routes* contains 3 files
+    - *auth* provides the API for the user authentication and returns a token if the user is valid
+    - *posts* contains all the HTTP verbs for insert, update or retrieve posts
+    - *users* contains all the HTTP verbs for insert, update, delete or retrieve users
+- *tests* is a folder that contains the definition of the tests for 2 popular clients: Postman and Thunder Client. In each folder, the definition of the environment and the collection for the tests
+- *validations* contains the files for the validation of:
+    - *authValidations* is responsible for validating the user at the login
+    - *postValidation* exposes functions for validating the element of a post before inserting or update
+    - *userValidation* expose the function for validating the data related to a user before inserting
+    - *verifyToken* is responsible for validating the user token
+
+![image](https://github.com/user-attachments/assets/b7dc0e2b-b643-45f2-92c8-25bc7ca5e6cd)
